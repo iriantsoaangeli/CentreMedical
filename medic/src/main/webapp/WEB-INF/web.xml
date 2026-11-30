@@ -10,4 +10,48 @@
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
   </welcome-file-list>
+  <servlet>
+    <servlet-name>FrontControllerServlet</servlet-name>
+    <servlet-class>angeli.sprint.servlet.FrontControllerServlet</servlet-class>
+    <multipart-config>
+      <max-file-size>5242880</max-file-size>         <!-- 5 Mo par fichier -->
+      <max-request-size>10485760</max-request-size>  <!-- 10 Mo par requête -->
+      <file-size-threshold>0</file-size-threshold>
+    </multipart-config>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>FrontControllerServlet</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+
+  <context-param>
+    <param-name>angeli.sprint.suffix</param-name>
+    <param-value>/WEB-INF/views/</param-value>
+  </context-param>
+
+  <context-param>
+    <param-name>angeli.sprint.auth</param-name>
+    <param-value>auth</param-value>
+  </context-param>
+
+  <context-param>
+    <param-name>angeli.sprint.role</param-name>
+    <param-value>roles</param-value>
+  </context-param>
+
+  <context-param>
+    <param-name>angeli.sprint.prefix</param-name>
+    <param-value>.jsp</param-value>
+  </context-param>
+
+
+  <!-- 
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>/WEB-INF/applicationContext.xml</param-value>
+  </context-param>
+
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener> -->
 </web-app>
