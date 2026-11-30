@@ -9,5 +9,6 @@ public record PatientDTO(
     String adresse,
     String telephone,
     String marriage ,
-    String mail
+    String mail,
+    String dateInscription
 ) {}
