@@ -52,6 +52,22 @@
       <version>3.45.1</version>
     </dependency>
 
+
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
+    </dependency>
+
+
+    <dependency>
+      <groupId>angeli.lib</groupId>
+      <artifactId>fetcher</artifactId>
+      <version>1.0.0-SNAPSHOT-with-deps</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/src/main/webapp/WEB-INF/lib/angeli-lib-1.0.0-SNAPSHOT-with-deps.jar</systemPath>
+    </dependency>
+
   </dependencies>
 
 
