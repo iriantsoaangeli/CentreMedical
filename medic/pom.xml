@@ -52,29 +52,48 @@
       <version>3.45.1</version>
     </dependency>
 
-
     <dependency>
-      <groupId>org.postgresql</groupId>
-      <artifactId>postgresql</artifactId>
-      <version>42.7.15</version>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>7.0.0.Final</version> <!-- Or 6.6.x -->
+    </dependency>
+
+    <!-- Jakarta Data API -->
+    <dependency>
+      <groupId>jakarta.data</groupId>
+      <artifactId>jakarta.data-api</artifactId>
+      <version>1.0.1</version>
     </dependency>
 
 
-    <dependency>
-      <groupId>angeli.lib</groupId>
-      <artifactId>fetcher</artifactId>
-      <version>1.0.0-SNAPSHOT-with-deps</version>
-      <scope>system</scope>
-      <systemPath>${project.basedir}/src/main/webapp/WEB-INF/lib/angeli-lib-1.0.0-SNAPSHOT-with-deps.jar</systemPath>
-    </dependency>
+  <dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <version>42.7.15</version>
+  </dependency>
 
   </dependencies>
 
 
   <build>
     <!-- Nom du war = contexte Tomcat (/medic) -->
+
     <finalName>medic</finalName>
     <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.hibernate.orm</groupId>
+              <artifactId>hibernate-processor</artifactId>
+              <version>7.0.0.Final</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
